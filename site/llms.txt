@@ -25,6 +25,7 @@ Key facts:
 - [Latest release](https://github.com/barakapibara159-hue/tiktok-reference-desk/releases/latest)
 - [Website (中文)](https://barakapibara159-hue.github.io/tiktok-reference-desk/)
 - [Website (English)](https://barakapibara159-hue.github.io/tiktok-reference-desk/en/)
+- [Privacy policy](https://barakapibara159-hue.github.io/tiktok-reference-desk/privacy.html)
 
 ## FAQ
 

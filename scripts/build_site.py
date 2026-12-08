@@ -68,7 +68,7 @@ PAGES = {
         ],
         "legal_title": "免责声明",
         "legal": "参照是独立的开源项目，与 TikTok、字节跳动没有任何关联，也未获得其认可。请只用于个人学习和内容研究；下载的作品版权归原作者所有，二次使用前请取得授权，并遵守 TikTok 服务条款和所在地区的法律。",
-        "footer": f'MIT 许可 · <a href="{REPO}">GitHub</a> · <a href="{REPO}/issues">反馈问题</a> · <a href="{REPO}/blob/main/docs/guide.md">使用手册</a>',
+        "footer": f'MIT 许可 · <a href="{REPO}">GitHub</a> · <a href="{REPO}/issues">反馈问题</a> · <a href="{REPO}/blob/main/docs/guide.md">使用手册</a> · <a href="privacy.html">隐私政策</a>',
         "features_list": ["查看 TikTok 作品播放、点赞、评论、转发、收藏数据", "爆款倍数角标", "排序与筛选", "批量下载视频和图集", "收藏与分类", "地区线索"],
     },
     "en": {
@@ -123,7 +123,7 @@ PAGES = {
         ],
         "legal_title": "Disclaimer",
         "legal": "Canzhao is an independent open-source project. It is not affiliated with, endorsed by or sponsored by TikTok or ByteDance. Use it for personal study and content research only. Downloaded works belong to their creators, so get permission before reusing them, and follow TikTok's Terms of Service and your local laws.",
-        "footer": f'MIT license · <a href="{REPO}">GitHub</a> · <a href="{REPO}/issues">Report an issue</a> · <a href="{REPO}/blob/main/README.en.md">README</a>',
+        "footer": f'MIT license · <a href="{REPO}">GitHub</a> · <a href="{REPO}/issues">Report an issue</a> · <a href="{REPO}/blob/main/README.en.md">README</a> · <a href="../privacy.html">Privacy</a>',
         "features_list": ["Per-video TikTok stats", "Viral outlier badge", "Sort and filter", "Batch video and photo download", "Favorites with categories", "Region hints"],
     },
 }
@@ -263,6 +263,7 @@ Key facts:
 - [Latest release]({RELEASE})
 - [Website (中文)]({BASE})
 - [Website (English)]({BASE}en/)
+- [Privacy policy]({BASE}privacy.html)
 
 ## FAQ
 
@@ -278,6 +279,7 @@ Key facts:
         f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}en/"/></url>\n'
         for path in ("", "en/")
     )
+    + f"  <url><loc>{BASE}privacy.html</loc></url>\n"
     + "</urlset>\n",
     encoding="utf-8",
 )
