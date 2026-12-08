@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参照 · TikTok 灵感工作台｜TikTok 数据查看、爆款筛选、视频批量下载 Chrome 扩展（开源免费）</title>
+<meta name="description" content="参照是开源免费的 Chrome 扩展：在 TikTok 网页上直接查看每条作品的播放、点赞、评论、转发、收藏，一眼找出爆款，排序筛选，批量下载视频和图集，收藏对标账号。无需注册，数据只存在本机。">
+<link rel="canonical" href="https://barakapibara159-hue.github.io/tiktok-reference-desk/">
+<link rel="alternate" hreflang="zh-CN" href="https://barakapibara159-hue.github.io/tiktok-reference-desk/">
+<link rel="alternate" hreflang="en" href="https://barakapibara159-hue.github.io/tiktok-reference-desk/en/">
+<link rel="alternate" hreflang="x-default" href="https://barakapibara159-hue.github.io/tiktok-reference-desk/en/">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://barakapibara159-hue.github.io/tiktok-reference-desk/llms.txt">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="参照 · TikTok 灵感工作台｜TikTok 数据查看、爆款筛选、视频批量下载 Chrome 扩展（开源免费）">
+<meta property="og:description" content="参照是开源免费的 Chrome 扩展：在 TikTok 网页上直接查看每条作品的播放、点赞、评论、转发、收藏，一眼找出爆款，排序筛选，批量下载视频和图集，收藏对标账号。无需注册，数据只存在本机。">
+<meta property="og:url" content="https://barakapibara159-hue.github.io/tiktok-reference-desk/">
+<meta property="og:image" content="https://barakapibara159-hue.github.io/tiktok-reference-desk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "参照 · TikTok 灵感工作台", "alternateName": ["Canzhao", "参照", "TikTok Reference Desk", "tiktok-reference-desk"], "description": "参照是开源免费的 Chrome 扩展：在 TikTok 网页上直接查看每条作品的播放、点赞、评论、转发、收藏，一眼找出爆款，排序筛选，批量下载视频和图集，收藏对标账号。无需注册，数据只存在本机。", "applicationCategory": "BrowserApplication", "applicationSubCategory": "Chrome extension", "operatingSystem": "Desktop Chrome 116+", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "url": "https://barakapibara159-hue.github.io/tiktok-reference-desk/", "downloadUrl": "https://github.com/barakapibara159-hue/tiktok-reference-desk/releases/latest", "sameAs": ["https://github.com/barakapibara159-hue/tiktok-reference-desk"], "image": "https://barakapibara159-hue.github.io/tiktok-reference-desk/og.png", "inLanguage": "zh-CN", "featureList": ["查看 TikTok 作品播放、点赞、评论、转发、收藏数据", "爆款倍数角标", "排序与筛选", "批量下载视频和图集", "收藏与分类", "地区线索"]}, {"@type": "FAQPage", "inLanguage": "zh-CN", "mainEntity": [{"@type": "Question", "name": "参照是什么？", "acceptedAnswer": {"@type": "Answer", "text": "参照是一个开源免费的 Chrome 扩展，用来在 TikTok 网页上研究对标账号：查看每条作品的数据、找出播放远高于平均的爆款、排序筛选、批量下载视频和图集、收藏并分类作品和达人。"}}, {"@type": "Question", "name": "为什么很多工具下载 TikTok 视频会返回 HTTP 403？", "acceptedAnswer": {"@type": "Answer", "text": "TikTok 的视频地址和签发它的页面会话绑定，并且要求请求来自 tiktok.com 页面。脱离页面直接请求这个地址就会得到 403。参照在页面内部用页面自己的会话取回视频，所以不受影响。"}}, {"@type": "Question", "name": "怎么批量下载一个 TikTok 账号的视频？", "acceptedAnswer": {"@type": "Answer", "text": "安装参照后打开该达人的主页，在工具栏勾选或全选作品，点「下载所选」。每次最多 100 条，文件保存到浏览器下载目录的「参照/账号」文件夹。"}}, {"@type": "Question", "name": "怎么快速找到一个账号的爆款视频？", "acceptedAnswer": {"@type": "Answer", "text": "参照在每条作品封面上标出「这条播放 ÷ 该账号播放中位数」的倍数。点工具栏的「只看 ≥2×」，或者按播放量排序，就能直接看到表现远超平均的作品。"}}, {"@type": "Question", "name": "我的数据会被上传吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。参照没有服务器、没有统计代码、没有账号系统。扩展只访问 tiktok.com 和你本机的 127.0.0.1，收藏和备注保存在浏览器本地。"}}, {"@type": "Question", "name": "需要把 TikTok 账号密码交给扩展吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。扩展只读取 TikTok 页面自己已经加载的数据，不读取、不导出登录 Cookie，也不会替你点赞、关注或发私信。"}}, {"@type": "Question", "name": "支持哪些浏览器？", "acceptedAnswer": {"@type": "Answer", "text": "支持桌面版 Chrome 116 及以上。其他 Chromium 内核浏览器（如 Edge）理论上可用但未逐一测试。不支持 Firefox、Safari 和手机浏览器。"}}, {"@type": "Question", "name": "它是免费的吗？", "acceptedAnswer": {"@type": "Answer", "text": "是。参照以 MIT 许可开源，源码在 GitHub 上，可以免费使用、修改和分发。"}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><a class="brand" href="https://barakapibara159-hue.github.io/tiktok-reference-desk/"><img src="icon.svg" alt="" width="34" height="34">参照</a><nav><a href="#features">功能</a><a href="#install">安装</a><a href="#faq">常见问题</a><a href="en/">English</a><a href="https://github.com/barakapibara159-hue/tiktok-reference-desk">GitHub</a></nav></header>
+<main>
+<div class="hero">
+<h1>在 TikTok 网页上看数据、找<b>爆款</b>、批量下载</h1>
+<p class="lead">参照是一个开源的 Chrome 扩展。装上之后，TikTok 达人主页的每条作品下方直接显示播放、点赞、评论、转发、收藏，封面上标出爆款倍数，还能排序筛选、批量下载、收藏对标账号。</p>
+<div class="cta"><a class="btn primary" href="https://github.com/barakapibara159-hue/tiktok-reference-desk/releases/latest">下载最新版</a><a class="btn" href="https://github.com/barakapibara159-hue/tiktok-reference-desk">查看源码</a></div>
+<p class="note">免费 · MIT 开源 · 无需注册 · 不连任何服务器 · 需要桌面版 Chrome 116+</p>
+<figure class="demo" aria-label="界面示意图，数字为虚构示例。实际显示在 TikTok 原页面的作品卡片上。"><div class="bar"><b>参照</b><span>按播放量 ↓</span><span>筛选</span><span class="on">只看 ≥2×</span><span>4/36 条</span><span>下载所选</span></div><div class="tiles"><div class="tile"><div class="cover"><span class="x hot">12.4×</span></div><dl><dt>播放</dt><dd>2.4M</dd><dt>点赞</dt><dd>310K</dd><dt>评论</dt><dd>4,120</dd><dt>收藏</dt><dd>58K</dd></dl></div><div class="tile"><div class="cover"><span class="x warm">3.1×</span></div><dl><dt>播放</dt><dd>602K</dd><dt>点赞</dt><dd>71K</dd><dt>评论</dt><dd>930</dd><dt>收藏</dt><dd>9,800</dd></dl></div><div class="tile"><div class="cover"><span class="x ">1.2×</span></div><dl><dt>播放</dt><dd>233K</dd><dt>点赞</dt><dd>19K</dd><dt>评论</dt><dd>410</dd><dt>收藏</dt><dd>2,100</dd></dl></div><div class="tile"><div class="cover"><span class="x ">0.6×</span></div><dl><dt>播放</dt><dd>116K</dd><dt>点赞</dt><dd>8,300</dd><dt>评论</dt><dd>150</dd><dt>收藏</dt><dd>760</dd></dl></div></div><figcaption>界面示意图，数字为虚构示例。实际显示在 TikTok 原页面的作品卡片上。</figcaption></figure>
+</div>
+<section id="features"><h2>能做什么</h2><div class="grid"><article><h3>作品数据</h3><p>每张作品卡片下方显示播放、点赞、评论、转发、收藏和点赞率。</p></article><article><h3>爆款角标</h3><p>封面左上角标出这条播放是该账号中位数的多少倍，10 倍以上标红，一键只看 2 倍以上的作品。</p></article><article><h3>排序与筛选</h3><p>直接重排 TikTok 原生列表：按播放、点赞、评论、转发、收藏、点赞率、发布时间、时长排序，按关键词、时间、时长筛选。</p></article><article><h3>批量下载</h3><p>单条或批量（每次最多 100 条）下载视频 MP4 和图集原图，不需要安装其他软件。</p></article><article><h3>收藏与分类</h3><p>收藏作品和达人，自定义分类，在页面内的灵感库里搜索和筛选，支持 JSON 备份。</p></article><article><h3>地区线索</h3><p>显示最新作品的发布地和头像所在机房大区，帮助判断账号运营地区。</p></article><article><h3>搜索页增强</h3><p>用户搜索结果按粉丝数排序，标记已经打开过的账号。</p></article><article><h3>本地保存</h3><p>没有服务器、没有统计、没有账号系统，资料只存在你自己的电脑上。</p></article><article><h3>AI 解读（可选）</h3><p>配合本机运行的小服务：提取首帧、字幕与口播，AI 分类，账号内容与评论互动报告。</p></article></div></section>
+<section id="install"><h2>安装（约 1 分钟）</h2><ol class="steps"><li>到 <a href="https://github.com/barakapibara159-hue/tiktok-reference-desk/releases/latest">Releases</a> 下载最新的 <code>tiktok-reference-desk-v*.zip</code> 并解压。</li><li>在 Chrome 打开 <code>chrome://extensions</code>，开启右上角的开发者模式。</li><li>点「加载已解压的扩展程序」，选择解压出来的 <code>extension</code> 文件夹。</li><li>打开任意 TikTok 达人主页，作品列表上方会出现「参照」工具栏。</li></ol></section>
+<section id="how" class="prose"><h2>它怎么避开下载 403</h2><p>TikTok 的视频地址有防盗链：地址和签发它的那次页面会话绑定，离开页面直接请求会被拒绝（HTTP 403）。这是很多下载工具和脚本失效的原因。</p><p>参照不把地址交给外部下载器，而是在 TikTok 页面内部、用页面自己的会话把视频取回，再交给浏览器保存到「下载/参照/账号/」文件夹。地址失效时会自动重新读取一次作品页再试。</p></section>
+<section id="faq" class="faq"><h2>常见问题</h2><details><summary>参照是什么？</summary><p>参照是一个开源免费的 Chrome 扩展，用来在 TikTok 网页上研究对标账号：查看每条作品的数据、找出播放远高于平均的爆款、排序筛选、批量下载视频和图集、收藏并分类作品和达人。</p></details><details><summary>为什么很多工具下载 TikTok 视频会返回 HTTP 403？</summary><p>TikTok 的视频地址和签发它的页面会话绑定，并且要求请求来自 tiktok.com 页面。脱离页面直接请求这个地址就会得到 403。参照在页面内部用页面自己的会话取回视频，所以不受影响。</p></details><details><summary>怎么批量下载一个 TikTok 账号的视频？</summary><p>安装参照后打开该达人的主页，在工具栏勾选或全选作品，点「下载所选」。每次最多 100 条，文件保存到浏览器下载目录的「参照/账号」文件夹。</p></details><details><summary>怎么快速找到一个账号的爆款视频？</summary><p>参照在每条作品封面上标出「这条播放 ÷ 该账号播放中位数」的倍数。点工具栏的「只看 ≥2×」，或者按播放量排序，就能直接看到表现远超平均的作品。</p></details><details><summary>我的数据会被上传吗？</summary><p>不会。参照没有服务器、没有统计代码、没有账号系统。扩展只访问 tiktok.com 和你本机的 127.0.0.1，收藏和备注保存在浏览器本地。</p></details><details><summary>需要把 TikTok 账号密码交给扩展吗？</summary><p>不需要。扩展只读取 TikTok 页面自己已经加载的数据，不读取、不导出登录 Cookie，也不会替你点赞、关注或发私信。</p></details><details><summary>支持哪些浏览器？</summary><p>支持桌面版 Chrome 116 及以上。其他 Chromium 内核浏览器（如 Edge）理论上可用但未逐一测试。不支持 Firefox、Safari 和手机浏览器。</p></details><details><summary>它是免费的吗？</summary><p>是。参照以 MIT 许可开源，源码在 GitHub 上，可以免费使用、修改和分发。</p></details></section>
+<section id="legal" class="prose"><h2>免责声明</h2><p>参照是独立的开源项目，与 TikTok、字节跳动没有任何关联，也未获得其认可。请只用于个人学习和内容研究；下载的作品版权归原作者所有，二次使用前请取得授权，并遵守 TikTok 服务条款和所在地区的法律。</p></section>
+</main>
+<footer>MIT 许可 · <a href="https://github.com/barakapibara159-hue/tiktok-reference-desk">GitHub</a> · <a href="https://github.com/barakapibara159-hue/tiktok-reference-desk/issues">反馈问题</a> · <a href="https://github.com/barakapibara159-hue/tiktok-reference-desk/blob/main/docs/guide.md">使用手册</a></footer>
+</div>
+</body>
+</html>

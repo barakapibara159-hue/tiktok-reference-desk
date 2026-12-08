@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/barakapibara159-hue/tiktok-reference-desk)](https://github.com/barakapibara159-hue/tiktok-reference-desk/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**简体中文** | [English](README.en.md)
+**简体中文** | [English](README.en.md) | [项目主页](https://barakapibara159-hue.github.io/tiktok-reference-desk/)
 
 **参照是一个开源的 Chrome 扩展：在 TikTok 网页上直接看每条作品的数据、一眼找出爆款、排序筛选、批量下载视频和图集、收藏对标账号。**
 

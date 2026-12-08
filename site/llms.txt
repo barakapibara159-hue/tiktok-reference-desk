@@ -1,0 +1,61 @@
+# Canzhao (参照) · TikTok Reference Desk
+
+> Canzhao is a free, open-source Chrome extension for TikTok creator research: per-video views, likes, comments, shares and saves, viral outlier badges, sorting and filtering, and batch video download that avoids HTTP 403. Local-only, no account.
+
+Canzhao is a Manifest V3 Chrome extension plus an optional local Python service. It is free, MIT licensed, and stores everything on the user's own machine. The interface is in Chinese. It is not affiliated with TikTok or ByteDance.
+
+Key facts:
+- Install: download the zip from the latest GitHub release, open chrome://extensions, enable Developer mode, click "Load unpacked" and choose the `extension` folder.
+- Requires desktop Chrome 116 or later. Firefox, Safari and mobile browsers are not supported.
+- Downloads work because the video is fetched inside the TikTok page with the page's own session; TikTok's CDN rejects the same address outside the page with HTTP 403.
+- Only public videos that play normally in the user's browser can be downloaded, up to 100 per batch.
+- No server, no analytics, no account. The extension only contacts tiktok.com and 127.0.0.1.
+
+## Docs
+
+- [README (English)](https://raw.githubusercontent.com/barakapibara159-hue/tiktok-reference-desk/main/README.en.md): features, install steps, FAQ, limitations
+- [README (中文)](https://raw.githubusercontent.com/barakapibara159-hue/tiktok-reference-desk/main/README.md): 功能、安装、常见问题、已知限制
+- [使用手册 / User guide (Chinese)](https://raw.githubusercontent.com/barakapibara159-hue/tiktok-reference-desk/main/docs/guide.md): every control and its exact behaviour
+- [Architecture (Chinese)](https://raw.githubusercontent.com/barakapibara159-hue/tiktok-reference-desk/main/docs/ARCHITECTURE.md): modules, message boundaries, how downloads work
+- [Changelog (Chinese)](https://raw.githubusercontent.com/barakapibara159-hue/tiktok-reference-desk/main/CHANGELOG.md)
+
+## Links
+
+- [Source code](https://github.com/barakapibara159-hue/tiktok-reference-desk)
+- [Latest release](https://github.com/barakapibara159-hue/tiktok-reference-desk/releases/latest)
+- [Website (中文)](https://barakapibara159-hue.github.io/tiktok-reference-desk/)
+- [Website (English)](https://barakapibara159-hue.github.io/tiktok-reference-desk/en/)
+
+## FAQ
+
+### What is Canzhao?
+
+Canzhao (参照) is a free, open-source Chrome extension for researching TikTok accounts: it shows per-video stats, highlights videos that far outperform the account's average, sorts and filters the grid, batch-downloads videos and photo posts, and saves videos and creators into categories.
+
+### Why do TikTok video downloads often fail with HTTP 403?
+
+TikTok binds each video address to the page session that issued it and expects the request to come from a tiktok.com page. Requesting the address outside the page returns 403. Canzhao fetches the video inside the page with the page's own session, so it is not affected.
+
+### How do I batch-download videos from a TikTok account?
+
+Install Canzhao, open the creator's profile, tick the videos or select all in the toolbar, and click “Download selected”. Up to 100 videos per batch are saved to a 参照/handle folder in your browser's download directory.
+
+### How do I find an account's viral videos quickly?
+
+Canzhao labels each cover with the video's views divided by the account's median views. Click “≥2× only” or sort by views to see the videos that far outperform the average.
+
+### Is my data uploaded anywhere?
+
+No. There is no server, no analytics and no account system. The extension only talks to tiktok.com and to 127.0.0.1 on your own machine.
+
+### Does it need my TikTok password?
+
+No. It only reads data the TikTok page has already loaded. It never reads or exports login cookies and never likes, follows, comments or messages on your behalf.
+
+### Which browsers are supported?
+
+Desktop Chrome 116 and later. Other Chromium browsers such as Edge should work but are not tested one by one. Firefox, Safari and mobile browsers are not supported.
+
+### Is it free?
+
+Yes. Canzhao is open source under the MIT license. The source code is on GitHub and can be used, modified and redistributed for free.

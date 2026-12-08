@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/barakapibara159-hue/tiktok-reference-desk)](https://github.com/barakapibara159-hue/tiktok-reference-desk/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[简体中文](README.md) | **English**
+[简体中文](README.md) | **English** | [Website](https://barakapibara159-hue.github.io/tiktok-reference-desk/en/)
 
 **Canzhao is an open-source Chrome extension that turns any TikTok profile page into a research desk: see every video's stats, spot viral outliers at a glance, sort and filter, batch-download videos and photo posts, and save the creators you want to study.**
 
