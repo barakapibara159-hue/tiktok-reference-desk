@@ -1,0 +1,5 @@
+node_modules/
+library/
+dist/
+package-lock.json
+extension/local-config.js

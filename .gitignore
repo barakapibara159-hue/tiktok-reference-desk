@@ -1,0 +1,15 @@
+# 本机数据与配对令牌
+library/
+work/
+extension/local-config.js
+
+# 依赖与构建产物
+node_modules/
+dist/
+*.zip
+
+# 缓存与系统文件
+__pycache__/
+*.pyc
+.DS_Store
+.claude/

@@ -1,0 +1,36 @@
+{
+  "name": "tiktok-reference-desk",
+  "version": "0.5.0",
+  "description": "参照 · TikTok 灵感工作台：在 TikTok 网页上看数据、排序筛选、下载、收藏对标内容的 Chrome 扩展",
+  "keywords": [
+    "tiktok",
+    "tiktok-downloader",
+    "tiktok-analytics",
+    "chrome-extension",
+    "manifest-v3",
+    "video-downloader",
+    "creator-tools",
+    "content-research"
+  ],
+  "homepage": "https://github.com/barakapibara159-hue/tiktok-reference-desk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/barakapibara159-hue/tiktok-reference-desk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/barakapibara159-hue/tiktok-reference-desk/issues"
+  },
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "test:py": "python3 -m unittest discover -s tests -p 'test_*.py'",
+    "format": "prettier --write \"{extension,tests,scripts}/**/*.{js,cjs,css,html}\"",
+    "format:check": "prettier --check \"{extension,tests,scripts}/**/*.{js,cjs,css,html}\"",
+    "package": "node scripts/package.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "prettier": "^3.10.2"
+  }
+}

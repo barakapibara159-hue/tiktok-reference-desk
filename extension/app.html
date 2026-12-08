@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>参照 · 设置与备份</title>
+    <link rel="stylesheet" href="app.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>参照 <small id="version"></small></h1>
+        <p>
+          日常操作都在 TikTok
+          页面里完成：打开达人主页或作品页，工具栏会直接出现在原页面上。这里只放连接设置和备份。
+        </p>
+      </header>
+
+      <section>
+        <h2>本地素材库</h2>
+        <p>
+          下载视频不需要它。抽首帧、提取文案和 Codex 分析需要先运行项目里的本地服务（<code
+            >python3 bridge/launcher.py</code
+          >）。
+        </p>
+        <dl id="status"></dl>
+        <label>本地服务地址 <input id="bridge-url" type="url" spellcheck="false" /></label>
+        <label>
+          配对令牌
+          <input
+            id="bridge-token"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="启动本地服务后自动写入；也可以手动粘贴"
+          />
+        </label>
+        <button id="save" class="primary">保存并检测连接</button>
+        <p class="note">令牌只在扩展和本机服务之间使用，TikTok 页面读不到。</p>
+      </section>
+
+      <section>
+        <h2>备份与迁移</h2>
+        <p>
+          导出收藏的作品、达人、分类和备注为一个 JSON
+          文件，或把之前导出的文件导入回来。已下载的视频和分析报告在本地素材库的
+          <code>library</code> 目录，需要另外备份。
+        </p>
+        <button id="export">导出灵感库</button>
+        <button id="import">导入备份文件</button>
+        <input id="file" type="file" accept=".json,application/json" hidden />
+      </section>
+
+      <p id="message" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

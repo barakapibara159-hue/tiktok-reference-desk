@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "参照 · TikTok 灵感工作台",
+  "version": "0.5.0",
+  "description": "在 TikTok 页面上查看作品数据、排序筛选、批量下载和收藏；可选连接本地素材库做文案提取与 AI 分析。",
+  "homepage_url": "https://github.com/barakapibara159-hue/tiktok-reference-desk",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "downloads",
+    "sidePanel",
+    "activeTab",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://*.tiktok.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "展开当前页参照工具栏"
+  },
+  "side_panel": {
+    "default_path": "app.html"
+  },
+  "options_page": "app.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.tiktok.com/*"
+      ],
+      "js": [
+        "research.js",
+        "collector.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.tiktok.com/*"
+      ],
+      "js": [
+        "traffic-client.js",
+        "collection-ui.js",
+        "analysis-ui.js",
+        "card-layout.js",
+        "theme.js",
+        "profile-recovery.js",
+        "curation-ui.js",
+        "library-ui.js",
+        "search-users.js",
+        "content-styles.js",
+        "region.js",
+        "category-menu.js",
+        "page-download.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}
