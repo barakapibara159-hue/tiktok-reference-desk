@@ -116,6 +116,41 @@
     return merged;
   }
 
+  // TikTok's top-level playAddr answers a plain request with an empty stub, so a
+  // download needs the best non-DASH rendition instead: one direct address and
+  // its /aweme/v1/play/ form, which TikTok re-signs for whoever asks.
+  function videoUrls(video) {
+    const list = (value) => {
+      if (Array.isArray(value)) return value.slice(0, 20).flatMap(list);
+      if (object(value))
+        return list(first(value.urlList, value.url_list, value.UrlList, value.url, value.Url));
+      const address = url(value);
+      return address ? [address] : [];
+    };
+    const best =
+      (Array.isArray(video.bitrateInfo) ? video.bitrateInfo.slice(0, 100) : [])
+        .filter(
+          (entry) =>
+            object(entry) &&
+            Number.isFinite(entry.QualityType) &&
+            String(entry.Format || '').toLowerCase() !== 'dash',
+        )
+        .sort((a, b) => a.QualityType - b.QualityType)
+        .map((entry) => list(first(entry.PlayAddr, entry.playAddr, entry.play_addr)))
+        .find((urls) => urls.length) || [];
+    const aweme = (address) => address.includes('/aweme/v1/play/');
+    return [
+      ...new Set(
+        [
+          best.find((address) => !aweme(address)),
+          best.find(aweme),
+          ...list(first(video.playAddr, video.play_addr)),
+          ...list(first(video.downloadAddr, video.download_addr)),
+        ].filter(Boolean),
+      ),
+    ].slice(0, 3);
+  }
+
   function mergeItem(earlier, later) {
     if (!earlier) return later;
     const merged = {
@@ -130,6 +165,7 @@
       merged[key] = later[key] || earlier[key];
     for (const key of ['createTime', 'duration']) merged[key] = later[key] ?? earlier[key] ?? null;
     if (!later.images.length) merged.images = earlier.images;
+    if (!later.downloadUrls?.length) merged.downloadUrls = earlier.downloadUrls || [];
     return merged;
   }
 
@@ -172,6 +208,7 @@
     if (createTime !== null && (createTime < 946684800 || createTime > 4102444800))
       createTime = null;
     const kind = photo || images.length ? 'photo' : 'video';
+    const downloadUrls = kind === 'video' ? videoUrls(video) : [];
     const handle = author.uniqueId && /^[\w.-]+$/.test(author.uniqueId) ? author.uniqueId : '_';
     return {
       id: itemId,
@@ -190,9 +227,8 @@
         saves: number(first(stats.collectCount, stats.collect_count, stats.bookmarkCount)),
       },
       cover: url(first(video.cover, video.originCover, video.dynamicCover, images[0])),
-      downloadUrl: url(
-        first(video.downloadAddr, video.download_addr, video.playAddr, video.play_addr),
-      ),
+      downloadUrl: downloadUrls[0] || '',
+      downloadUrls,
       images,
       source: 'page-json',
       capturedAt: new Date().toISOString(),

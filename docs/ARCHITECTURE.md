@@ -59,6 +59,9 @@ TikTok 视频 CDN 的地址和签发它的页面会话（`tt_chain_token` Cookie
 2. 内容脚本在页面内 `fetch` 这些地址（先带凭据、再不带），校验 MP4 文件头，生成 `blob:` 地址。
 3. 通过 `PAGE_SAVE_MEDIA` 把 `blob:` 地址交给后台，由 `chrome.downloads` 保存为 `参照/<账号>/<作品ID>.mp4`。后台只接受属于当前页面来源的 `blob:` 地址。
 4. 浏览器拒绝保存时，内容脚本退回 `<a download>`。
+5. 计划里的地址全部失败时，内容脚本发 `PAGE_MEDIA_REFRESH`，后台强制重新读取作品公开页并返回新地址，再试一次。
+
+注意：TikTok 顶层的 `video.playAddr` 对普通请求只返回空壳。采集时（`collector.js` → `videoUrls`）记录的是最高画质非 DASH 档位的一个直连地址和它的 `/aweme/v1/play/` 形式，后者无论带不带 Cookie 都能取到视频，所以排在最前。
 
 图集原图不受这项限制，由 `chrome.downloads` 直接下载。
 

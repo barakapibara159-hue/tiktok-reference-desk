@@ -1897,6 +1897,62 @@ test('offline video download returns an in-page plan with the re-signable addres
   assert.match(result.jobs[0].message, /没有读到这条视频的地址/);
 });
 
+test('a media refresh re-reads the public page even for fresh addresses and puts the re-signable one first', async () => {
+  const aweme = 'https://www.tiktok.com/aweme/v1/play/?video_id=v1&tk=tt_chain_token';
+  const direct = 'https://v16-webapp-prime.us.tiktok.com/video/tos/best.mp4';
+  let lookups = 0;
+  const m = mock({
+    fetch: async (input) => {
+      if (new URL(input).hostname !== 'www.tiktok.com') throw Error('offline');
+      lookups++;
+      return {
+        ok: true,
+        status: 200,
+        headers: { get: () => null },
+        text: async () =>
+          '<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__">' +
+          JSON.stringify({
+            __DEFAULT_SCOPE__: {
+              'webapp.video-detail': {
+                itemInfo: {
+                  itemStruct: {
+                    id: raw.id,
+                    author: { uniqueId: 'sample' },
+                    video: {
+                      playAddr: 'https://v16-webapp-prime.us.tiktok.com/video/tos/stub.mp4',
+                      bitrateInfo: [{ QualityType: 10, PlayAddr: { UrlList: [direct, aweme] } }],
+                    },
+                  },
+                },
+              },
+            },
+          }) +
+          '</script>',
+      };
+    },
+  });
+  const fresh = {
+    ...raw,
+    downloadUrl: 'https://v16-webapp-prime.us.tiktok.com/video/tos/stub.mp4',
+    capturedAt: new Date().toISOString(),
+  };
+  await seedPage(m, [fresh]);
+  const result = await m.send(pageMessage('PAGE_MEDIA_REFRESH', { id: fresh.id }), pageSender());
+  assert.equal(result.ok, true);
+  assert.equal(lookups, 1);
+  assert.deepEqual(plain(result.urls), [
+    aweme,
+    direct,
+    'https://v16-webapp-prime.us.tiktok.com/video/tos/stub.mp4',
+  ]);
+  // Only a video this page has read can be refreshed.
+  const unknown = await m.send(
+    pageMessage('PAGE_MEDIA_REFRESH', { id: '7000000000000000001' }),
+    pageSender(),
+  );
+  assert.equal(unknown.ok, false);
+});
+
 test('a page-fetched video is saved only from the page own blob and recorded as a task', async () => {
   const m = mock();
   await seedPage(m);

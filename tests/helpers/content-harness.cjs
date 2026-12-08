@@ -223,6 +223,8 @@ function harness({
       }
     }
     if (message.type === 'PAGE_SAVE_MEDIA') return stored.saveMedia?.(message) ?? { ok: true };
+    if (message.type === 'PAGE_MEDIA_REFRESH')
+      return stored.refreshMedia?.(message) ?? { ok: false, error: '没有新的地址' };
     if (message.type === 'PAGE_ACTION') {
       if (stored.failAction === message.action)
         return { ok: false, error: 'Synthetic backend rejection' };

@@ -258,21 +258,26 @@ async function recordDownloads(jobs) {
 // are plain signed CDN links Chrome can download directly. A video address only
 // answers inside the TikTok page (its session cookie plus Referer), so videos go
 // back to the content script as a plan; see page-download.js.
+// A video's validated addresses in the order worth trying. TikTok re-signs the
+// /aweme/v1/play/ form for whoever asks, so it goes first.
+function videoCandidates(item) {
+  const urls = [
+    ...new Set(
+      [item.downloadUrl, ...(item.downloadUrls || [])]
+        .map((value) => C.url(value, true))
+        .filter(Boolean),
+    ),
+  ];
+  urls.sort((a, b) => b.includes('/aweme/v1/play/') - a.includes('/aweme/v1/play/'));
+  return urls.slice(0, 8);
+}
 async function browserDownload(items) {
   const jobs = [],
     pageDownloads = [];
   for (const item of items) {
     if (item.kind !== 'photo') {
-      const urls = [
-        ...new Set(
-          [item.downloadUrl, ...(item.downloadUrls || [])]
-            .map((value) => C.url(value, true))
-            .filter(Boolean),
-        ),
-      ];
-      // TikTok re-signs the /aweme/v1/play/ form for whoever asks; try it first.
-      urls.sort((a, b) => b.includes('/aweme/v1/play/') - a.includes('/aweme/v1/play/'));
-      if (urls.length) pageDownloads.push({ id: item.id, urls: urls.slice(0, 8) });
+      const urls = videoCandidates(item);
+      if (urls.length) pageDownloads.push({ id: item.id, urls });
       else
         jobs.push(downloadJob(item, 'error', '没有读到这条视频的地址；请打开该视频，或稍后再试。'));
       continue;
@@ -304,6 +309,14 @@ async function browserDownload(items) {
     pageDownloads,
     warning: '本地服务未连接：文件会进入 Chrome 下载目录，首帧和分析需要本地素材库。',
   };
+}
+// The planned addresses failed inside the page: read the work's public page again,
+// whatever the age of the stored addresses, and return what it lists.
+async function refreshPageMedia(msg, page) {
+  const lib = await localLibrary();
+  const item = [...page.items, ...lib.items].find((x) => x.id === msg.id);
+  if (!item || item.kind === 'photo') throw Error('只能刷新当前页面已读取的视频');
+  return { urls: videoCandidates(await resolveMedia(item, page, true)) };
 }
 // The content script fetched one planned video inside the page and hands over a
 // blob: address of its own origin, or reports how that attempt ended.
@@ -715,8 +728,8 @@ function freshMedia(item) {
         item.images.every(safe)
     : safe(item.downloadUrl) && (!item.downloadUrls?.length || item.downloadUrls.every(safe));
 }
-async function resolveMedia(item, page = null) {
-  if (freshMedia(item)) return item;
+async function resolveMedia(item, page = null, force = false) {
+  if (!force && freshMedia(item)) return item;
   const path = new URL(item.url).pathname.match(/^\/@([\w.-]+)\/(video|photo)\/(\d+)\/?$/);
   if (
     !path ||
@@ -1199,6 +1212,7 @@ async function pageDispatch(msg, sender) {
     sender,
     msg.type === 'PAGE_ACTION' ||
       msg.type === 'PAGE_SAVE_MEDIA' ||
+      msg.type === 'PAGE_MEDIA_REFRESH' ||
       msg.type === 'PAGE_REGION' ||
       msg.type === 'PAGE_ITEM_REGIONS' ||
       (msg.type.startsWith('PAGE_RESEARCH_') && msg.type !== 'PAGE_RESEARCH_CANCEL'),
@@ -1207,6 +1221,7 @@ async function pageDispatch(msg, sender) {
     return curationDispatch(msg, sender, p);
   if (msg.type.startsWith('PAGE_RESEARCH_')) return researchDispatch(msg, p);
   if (msg.type === 'PAGE_SAVE_MEDIA') return savePageMedia(msg, p);
+  if (msg.type === 'PAGE_MEDIA_REFRESH') return refreshPageMedia(msg, p);
   if (msg.type === 'PAGE_REGION') return lookupRegion(p, msg.force === true);
   if (msg.type === 'PAGE_ITEM_REGIONS') return lookupItemRegions(p, msg.ids);
   if (msg.type === 'PAGE_STATE') {

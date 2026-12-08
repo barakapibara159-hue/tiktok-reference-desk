@@ -25,8 +25,15 @@ function environment(fetch, answers = {}) {
       },
       send: async (message) => {
         calls.sent.push(message);
-        const key = message.blobUrl ? 'blob' : message.linked ? 'linked' : 'error';
-        return answers[key] ?? { ok: true };
+        const key =
+          message.type === 'PAGE_MEDIA_REFRESH'
+            ? 'refresh'
+            : message.blobUrl
+              ? 'blob'
+              : message.linked
+                ? 'linked'
+                : 'error';
+        return answers[key] ?? (key === 'refresh' ? { ok: false } : { ok: true });
       },
       createObjectURL: () => 'blob:https://www.tiktok.com/1',
       revokeObjectURL: (url) => calls.revoked.push(url),
@@ -99,7 +106,11 @@ test('a failed fetch is reported with its reason and creates no blob', async () 
     const result = await save({ id: '1', urls: [B] }, env);
     assert.equal(result.ok, false);
     assert.match(result.error, reason);
-    assert.deepEqual(calls.sent, [{ type: 'PAGE_SAVE_MEDIA', id: '1', error: result.error }]);
+    // One refresh is requested before giving up.
+    assert.deepEqual(calls.sent, [
+      { type: 'PAGE_MEDIA_REFRESH', id: '1' },
+      { type: 'PAGE_SAVE_MEDIA', id: '1', error: result.error },
+    ]);
     assert.deepEqual(calls.timers, []);
   }
   const none = environment(async () => reply(mp4()));
@@ -121,4 +132,43 @@ test('when the download manager cannot read the blob the page saves it through a
     id: '7410624923157916971',
     linked: true,
   });
+});
+
+test('an empty stub from the captured address triggers one refresh and the fresh address is used', async () => {
+  // Seen on TikTok: the top-level playAddr answers 200 with a 20-byte body.
+  const { env, calls } = environment(
+    async (url, options) => {
+      if (url === B)
+        return options.credentials === 'include'
+          ? reply(new Blob([new Uint8Array(20)]))
+          : reply(mp4(), { status: 403 });
+      return reply(mp4(4096));
+    },
+    { refresh: { ok: true, urls: [B, A] } },
+  );
+  assert.deepEqual(await save({ id: '7410624923157916971', urls: [B] }, env), {
+    id: '7410624923157916971',
+    ok: true,
+  });
+  // The address that already failed is not requested again.
+  assert.deepEqual(calls.fetch, [
+    [B, 'include'],
+    [B, 'omit'],
+    [A, 'include'],
+  ]);
+  assert.deepEqual(
+    calls.sent.map((message) => message.type),
+    ['PAGE_MEDIA_REFRESH', 'PAGE_SAVE_MEDIA'],
+  );
+  assert.equal(calls.sent[1].blobUrl, 'blob:https://www.tiktok.com/1');
+});
+
+test('a refresh that brings nothing new reports the original failure', async () => {
+  const { env, calls } = environment(async () => reply(mp4(), { status: 403 }), {
+    refresh: { ok: true, urls: [B] },
+  });
+  const result = await save({ id: '1', urls: [B] }, env);
+  assert.equal(result.ok, false);
+  assert.match(result.error, /HTTP 403/);
+  assert.equal(calls.fetch.length, 2);
 });

@@ -203,6 +203,43 @@ test('creator routes exclude other creators and unknown authors; detail route se
   );
 });
 
+test('a video keeps the addresses a page can actually fetch, best rendition first', () => {
+  const direct = 'https://v16-webapp-prime.us.tiktok.com/video/tos/best.mp4';
+  const aweme = 'https://www.tiktok.com/aweme/v1/play/?video_id=v1&tk=tt_chain_token';
+  const stub = 'https://v16-webapp-prime.us.tiktok.com/video/tos/play.mp4';
+  const record = collector.normalizeItem(
+    video({
+      video: {
+        duration: 42,
+        playAddr: stub,
+        downloadAddr: '',
+        bitrateInfo: [
+          { QualityType: 20, PlayAddr: { UrlList: ['https://v16.example.test/low.mp4'] } },
+          {
+            QualityType: 2,
+            Format: 'dash',
+            PlayAddr: { UrlList: ['https://v16.example.test/dash'] },
+          },
+          {
+            QualityType: 10,
+            PlayAddr: {
+              UrlList: [direct, 'https://v19-webapp-prime.us.tiktok.com/video/tos/best.mp4', aweme],
+            },
+          },
+        ],
+      },
+    }),
+  );
+  // One direct address of the best non-DASH rendition, its re-signable form,
+  // then the top-level address that alone answers with an empty stub.
+  assert.deepEqual(record.downloadUrls, [direct, aweme, stub]);
+  assert.equal(record.downloadUrl, direct);
+  // Without rendition data the generic addresses are still kept.
+  const plain = collector.normalizeItem(video());
+  assert.deepEqual(plain.downloadUrls, ['https://v16.example.test/video.mp4']);
+  assert.equal(plain.downloadUrl, 'https://v16.example.test/video.mp4');
+});
+
 test('media URLs reject executable protocols and authenticated URLs', () => {
   const record = collector.normalizeItem(
     video({
@@ -215,6 +252,7 @@ test('media URLs reject executable protocols and authenticated URLs', () => {
   );
   assert.equal(record.cover, '');
   assert.equal(record.downloadUrl, '');
+  assert.deepEqual(record.downloadUrls, []);
   assert.equal(
     collector.url({ url_list: ['https://example.test/a.mp4'] }),
     'https://example.test/a.mp4',

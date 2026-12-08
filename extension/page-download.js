@@ -57,7 +57,21 @@
   async function save(entry, env) {
     let blobUrl = '';
     try {
-      const blob = await fetchVideo(entry.urls, env);
+      let blob;
+      try {
+        blob = await fetchVideo(entry.urls, env);
+      } catch (error) {
+        // The addresses captured with the page did not work: have the background
+        // read the work's public page once and try what that returns.
+        const fresh = await env
+          .send({ type: 'PAGE_MEDIA_REFRESH', id: entry.id })
+          .catch(() => null);
+        const urls = (fresh?.ok && Array.isArray(fresh.urls) ? fresh.urls : []).filter(
+          (url) => !entry.urls.includes(url),
+        );
+        if (!urls.length) throw error;
+        blob = await fetchVideo(urls, env);
+      }
       blobUrl = env.createObjectURL(blob);
       const saved = await env.send({ type: 'PAGE_SAVE_MEDIA', id: entry.id, blobUrl });
       if (!saved?.ok) {
