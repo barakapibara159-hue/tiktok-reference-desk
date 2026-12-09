@@ -86,7 +86,7 @@ function mock(options = {}) {
       if (name === 'local-config.js')
         ctx.CANZHAO_CONFIG = {
           bridgeUrl: 'http://127.0.0.1:18765',
-          bridgeToken: 'secret-test-token',
+          bridgeToken: options.token ?? 'secret-test-token',
         };
       else {
         vm.runInContext(fs.readFileSync(path.join(__dirname, '../extension', name), 'utf8'), ctx);
@@ -1527,6 +1527,29 @@ test('valid positive creator region cache survives older or initially empty post
   await m.send(pageMessage('INGEST', { items: [], author, reset: true }), pageSender());
   assert.equal((await m.send(pageMessage('PAGE_REGION'), pageSender())).cached, true);
   assert.equal(lookups, 0);
+});
+
+test('extension-only install: saving and editing a favorite does not ask for the local library', async () => {
+  const m = mock({ token: '' });
+  await seedPage(m);
+  let r = await m.send(
+    pageMessage('PAGE_ACTION', { action: 'SAVE_ITEMS', ids: [raw.id] }),
+    pageSender(),
+  );
+  assert.equal(r.ok, true);
+  assert.equal(r.items[0].favorite, true);
+  assert.equal(r.warning, undefined);
+  r = await m.send(
+    pageMessage('PAGE_ACTION', {
+      action: 'UPDATE_ITEM',
+      ids: [raw.id],
+      patch: { category: '卡片分类' },
+    }),
+    pageSender(),
+  );
+  assert.equal(r.ok, true);
+  assert.equal(r.items[0].category, '卡片分类');
+  assert.equal(r.warning, undefined);
 });
 
 test('card category picker: offline PAGE_ACTION save plus manual category survives cancel, re-save and later sync', async () => {

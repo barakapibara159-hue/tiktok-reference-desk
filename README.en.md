@@ -14,13 +14,9 @@ Built for TikTok creators, social media managers and e-commerce teams who study 
 
 > The interface is currently in Chinese. Translations are welcome.
 
-![Canzhao on a profile page: toolbar, outlier badges on covers and five stats under each video](docs/images/screenshot-profile.png)
+![Canzhao demo: sort by views, keep only outliers, select all, open the library](docs/images/demo.gif)
 
-Profile page view. The interface is rendered by the real extension; the page and its data are fictional demo content.
-
-![≥2× only: one click keeps the videos far above the account's average](docs/images/screenshot-filter.png)
-
-Click "只看 ≥2×" (≥2× only) to keep just the videos far above the account's average (demo data).
+Demo: sort by views → keep only the ≥2× outliers → select all → open the library. The interface is rendered by the real extension; the page and its data are fictional demo content.
 
 | Video page: five stats, save, download | Library: search and categories in the page |
 | --- | --- |

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "参照 · TikTok 灵感工作台",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "在 TikTok 页面上查看作品数据、排序筛选、批量下载和收藏；可选连接本地素材库做文案提取与 AI 分析。",
   "homepage_url": "https://github.com/barakapibara159-hue/tiktok-reference-desk",
   "icons": {

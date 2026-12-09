@@ -13,6 +13,8 @@ function lock(fn) {
   serial = p.catch(() => {});
   return p;
 }
+// Someone who never set up the local library is not told to connect it after every save.
+const paired = async () => !!(await prefs()).bridgeToken;
 async function prefs() {
   const s = await chrome.storage.local.get('settings');
   return {
@@ -234,7 +236,9 @@ async function saveItems(items, { importing = false, category } = {}) {
     return {
       items: local.items,
       synced: false,
-      warning: '已收藏到浏览器；本地素材库连接后同步。' + e.message,
+      ...((await paired())
+        ? { warning: '已收藏到浏览器；本地素材库连接后同步。' + e.message }
+        : {}),
     };
   }
 }
@@ -501,7 +505,9 @@ async function searchDispatch(msg, sender) {
         uniqueId: row.uniqueId,
         favorite: CanzhaoSearchState.sameIdentity(row, actual) && actual?.favorite === true,
         synced,
-        ...(!synced ? { warning: '收藏状态已保存在浏览器，本地素材库连接后同步。' } : {}),
+        ...(!synced && (await paired())
+          ? { warning: '收藏状态已保存在浏览器，本地素材库连接后同步。' }
+          : {}),
       };
     });
   }
@@ -1495,7 +1501,11 @@ async function dispatch(msg, sender, trustedPage = null) {
         try {
           return { ...(await syncLibrary()), synced: true };
         } catch {
-          return { ...lib, synced: false, warning: '收藏状态已保存在浏览器，等待本地连接同步' };
+          return {
+            ...lib,
+            synced: false,
+            ...((await paired()) ? { warning: '收藏状态已保存在浏览器，等待本地连接同步' } : {}),
+          };
         }
       });
     case 'UPDATE_ITEM':
@@ -1520,7 +1530,10 @@ async function dispatch(msg, sender, trustedPage = null) {
           await syncLibrary();
           return { items: (await localLibrary()).items };
         } catch {
-          return { items: lib.items, warning: '编辑已保存在浏览器，等待本地连接同步' };
+          return {
+            items: lib.items,
+            ...((await paired()) ? { warning: '编辑已保存在浏览器，等待本地连接同步' } : {}),
+          };
         }
       });
     case 'DOWNLOAD':
