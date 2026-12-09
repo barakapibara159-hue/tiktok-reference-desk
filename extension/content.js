@@ -700,9 +700,11 @@
       ? '—'
       : Math.abs(value) < 10000
         ? new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 0 }).format(value)
-        : new Intl.NumberFormat('zh-CN', { notation: 'compact', maximumFractionDigits: 1 }).format(
-            value,
-          );
+        : // From 100万 up the decimal is dropped so a value still fits its fifth of a narrow card.
+          new Intl.NumberFormat('zh-CN', {
+            notation: 'compact',
+            maximumFractionDigits: Math.abs(value) < 1e6 ? 1 : 0,
+          }).format(value);
   const formatDate = (value) =>
     value
       ? new Date(value * 1000).toLocaleString('zh-CN', {

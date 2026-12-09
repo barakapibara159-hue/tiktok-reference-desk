@@ -132,6 +132,24 @@ test('inline: compact profile tools preserve native covers and titles and put on
   assert.equal(toolbar(h).querySelector('.filter-panel').hidden, true);
 });
 
+test('inline: card metrics from 100万 up drop the decimal so they fit a narrow card', async (t) => {
+  const h = harness({
+    items: [
+      item(0, {
+        stats: { views: 2412000, likes: 310400, comments: 4120, shares: 9999, saves: 10000 },
+      }),
+      item(1),
+    ],
+  });
+  t.after(h.close);
+  await h.capture();
+  const badge = card(h, IDS[0]).querySelector('[data-canzhao-badge]');
+  const shadow = h.shadows.find((root) => root.host === badge);
+  assert.deepEqual(
+    [...shadow.querySelectorAll('.metric strong')].map((x) => x.textContent),
+    ['241万', '31万', '4,120', '9,999', '1万'],
+  );
+});
 test('inline: two selected cards reveal batch actions and batch favorite sends exactly those two IDs', async (t) => {
   const h = harness();
   t.after(h.close);

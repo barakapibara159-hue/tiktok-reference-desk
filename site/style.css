@@ -125,7 +125,7 @@ header.nav {
 }
 .demo {
   margin: 36px 0 8px;
-  padding: 22px;
+  padding: 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--card);
@@ -135,72 +135,11 @@ header.nav {
   color: var(--muted);
   margin-top: 14px;
 }
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-}
-.bar b {
-  margin-right: 6px;
-}
-.bar span {
-  padding: 5px 12px;
-  border-radius: 8px;
-  background: var(--chip);
-}
-.bar span.on {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-top: 16px;
-}
-.tile .cover {
-  position: relative;
-  aspect-ratio: 3 / 4;
+.demo img {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 10px;
-  background: linear-gradient(160deg, var(--chip), var(--line));
-}
-.tile .x {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  background: #0f1115;
-  color: #fff;
-}
-.tile .x.hot {
-  background: #e5302f;
-}
-.tile .x.warm {
-  color: #ff6b5e;
-}
-.tile dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0 10px;
-  margin: 10px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-.tile dt,
-.tile dd {
-  margin: 0;
-}
-.tile dd {
-  text-align: right;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
 }
 .shots {
   display: flex;
@@ -304,9 +243,6 @@ footer {
 @media (max-width: 820px) {
   .grid {
     grid-template-columns: 1fr;
-  }
-  .tiles {
-    grid-template-columns: repeat(2, 1fr);
   }
   .nav nav {
     display: none;

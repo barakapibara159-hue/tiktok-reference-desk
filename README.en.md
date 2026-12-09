@@ -14,11 +14,19 @@ Built for TikTok creators, social media managers and e-commerce teams who study 
 
 > The interface is currently in Chinese. Translations are welcome.
 
+![Canzhao on a profile page: toolbar, outlier badges on covers and five stats under each video](docs/images/screenshot-profile.png)
+
+Profile page view. The interface is rendered by the real extension; the page and its data are fictional demo content.
+
+![≥2× only: one click keeps the videos far above the account's average](docs/images/screenshot-filter.png)
+
+Click "只看 ≥2×" (≥2× only) to keep just the videos far above the account's average (demo data).
+
 | Video page: five stats, save, download | Library: search and categories in the page |
 | --- | --- |
 | <img src="docs/images/screenshot-panel.png" width="360" alt="Canzhao stats panel on a TikTok video page"> | <img src="docs/images/screenshot-library.png" width="400" alt="Canzhao library drawer"> |
 
-Real screenshots of the interface. The video thumbnail is blurred.
+These two were taken on real TikTok pages; the video thumbnail is blurred.
 
 ## Features
 

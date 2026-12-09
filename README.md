@@ -12,11 +12,19 @@
 
 适合做 TikTok 内容的创作者、运营和跨境电商团队，用来研究对标账号、拆解爆款、整理素材。
 
+![参照在账号主页上的效果：工具栏、封面爆款倍数角标、每条作品的五项数据](docs/images/screenshot-profile.png)
+
+账号主页效果。界面由扩展真实渲染，页面和数据是演示用的虚构内容。
+
+![只看 ≥2×：一键筛出远超账号平均的作品](docs/images/screenshot-filter.png)
+
+点「只看 ≥2×」，只留下播放远超账号平均的作品（演示数据）。
+
 | 作品页：五项数据、收藏、下载 | 灵感库：页面内搜索和分类 |
 | --- | --- |
 | <img src="docs/images/screenshot-panel.png" width="360" alt="参照在 TikTok 作品页显示的数据面板"> | <img src="docs/images/screenshot-library.png" width="400" alt="参照的灵感库抽屉"> |
 
-真实界面截图，作品缩略图已做模糊处理。
+这两张截自真实 TikTok 页面，作品缩略图已做模糊处理。
 
 ## 能做什么
 

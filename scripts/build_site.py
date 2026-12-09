@@ -28,12 +28,11 @@ PAGES = {
         "lead": "参照是一个开源的 Chrome 扩展。装上之后，TikTok 达人主页的每条作品下方直接显示播放、点赞、评论、转发、收藏，封面上标出爆款倍数，还能排序筛选、批量下载、收藏对标账号。",
         "cta": [("下载最新版", RELEASE, True), ("查看源码", REPO, False)],
         "note": "免费 · MIT 开源 · 无需注册 · 不连任何服务器 · 需要桌面版 Chrome 116+",
-        "demo_bar": ["参照", "按播放量 ↓", "筛选", "只看 ≥2×", "4/36 条", "下载所选"],
-        "demo_rows": ["播放", "点赞", "评论", "收藏"],
-        "demo_caption": "界面示意图，数字为虚构示例。实际显示在 TikTok 原页面的作品卡片上。",
-        "shots_title": "真实界面",
-        "shots": [("shot-panel.png", 360, 161, "作品页：直接显示五项数据，一键收藏和下载"), ("shot-library.png", 560, 505, "灵感库：在 TikTok 页面内搜索、分类和整理收藏")],
-        "shots_note": "以上为真实界面截图，作品缩略图已做模糊处理。",
+        "demo_alt": "参照在账号主页上的效果：工具栏、封面爆款倍数角标、每条作品的五项数据",
+        "demo_caption": "账号主页效果。界面由扩展真实渲染，页面和数据是演示用的虚构内容。",
+        "shots_title": "更多界面",
+        "shots": [("shot-filter.png", 1280, 800, "只看 ≥2×：一键筛出远超账号平均的作品（演示数据）"), ("shot-panel.png", 360, 161, "作品页：直接显示五项数据，一键收藏和下载"), ("shot-library.png", 560, 505, "灵感库：在 TikTok 页面内搜索、分类和整理收藏")],
+        "shots_note": "后两张截自真实 TikTok 页面，作品缩略图已做模糊处理。",
         "features_title": "能做什么",
         "features": [
             ("作品数据", "每张作品卡片下方显示播放、点赞、评论、转发、收藏和点赞率。"),
@@ -86,12 +85,11 @@ PAGES = {
         "lead": "Canzhao is an open-source Chrome extension. On any TikTok profile it shows views, likes, comments, shares and saves under every video, marks outliers on the cover, and lets you sort, filter, batch-download and save the creators you study.",
         "cta": [("Download latest release", RELEASE, True), ("View source", REPO, False)],
         "note": "Free · MIT licensed · No sign-up · No server · Requires desktop Chrome 116+ · Interface in Chinese",
-        "demo_bar": ["Canzhao", "By views ↓", "Filter", "≥2× only", "4/36", "Download selected"],
-        "demo_rows": ["Views", "Likes", "Comments", "Saves"],
-        "demo_caption": "Schematic with made-up numbers. The real controls appear on TikTok's own video cards.",
-        "shots_title": "Real screenshots",
-        "shots": [("shot-panel.png", 360, 161, "Video page: all five stats, with one-click save and download"), ("shot-library.png", 560, 505, "Library: search, categorise and organise your saved videos inside the TikTok page")],
-        "shots_note": "Real screenshots of the interface. The video thumbnail is blurred.",
+        "demo_alt": "Canzhao on a profile page: toolbar, outlier badges on covers and five stats under each video",
+        "demo_caption": "Profile page view. The interface is rendered by the real extension; the page and its data are fictional demo content.",
+        "shots_title": "More screens",
+        "shots": [("shot-filter.png", 1280, 800, "≥2× only: one click keeps the videos far above the account's average (demo data)"), ("shot-panel.png", 360, 161, "Video page: all five stats, with one-click save and download"), ("shot-library.png", 560, 505, "Library: search, categorise and organise your saved videos inside the TikTok page")],
+        "shots_note": "The last two were taken on real TikTok pages; the video thumbnail is blurred.",
         "features_title": "Features",
         "features": [
             ("Per-video stats", "Views, likes, comments, shares, saves and like rate under every video card."),
@@ -134,9 +132,6 @@ PAGES = {
     },
 }
 
-TILES = [("12.4×", "hot", "2.4M", "310K", "4,120", "58K"), ("3.1×", "warm", "602K", "71K", "930", "9,800"),
-         ("1.2×", "", "233K", "19K", "410", "2,100"), ("0.6×", "", "116K", "8,300", "150", "760")]
-
 
 def render(code, p):
     e = html.escape
@@ -175,15 +170,6 @@ def render(code, p):
     }
     nav = "".join(f'<a href="{e(h)}">{e(t)}</a>' for h, t in p["nav"])
     cta = "".join(f'<a class="btn{" primary" if primary else ""}" href="{e(h)}">{e(t)}</a>' for t, h, primary in p["cta"])
-    bar = f"<b>{e(p['demo_bar'][0])}</b>" + "".join(
-        f'<span{" class=\"on\"" if i == 2 else ""}>{e(t)}</span>' for i, t in enumerate(p["demo_bar"][1:])
-    )
-    tiles = "".join(
-        f'<div class="tile"><div class="cover"><span class="x {cls}">{mult}</span></div><dl>'
-        + "".join(f"<dt>{e(label)}</dt><dd>{value}</dd>" for label, value in zip(p["demo_rows"], values))
-        + "</dl></div>"
-        for mult, cls, *values in TILES
-    )
     shots = "".join(
         f'<figure><img src="{a}{f}" width="{w}" height="{h}" alt="{e(c)}"><figcaption>{e(c)}</figcaption></figure>'
         for f, w, h, c in p["shots"]
@@ -226,7 +212,7 @@ def render(code, p):
 <p class="lead">{e(p['lead'])}</p>
 <div class="cta">{cta}</div>
 <p class="note">{e(p['note'])}</p>
-<figure class="demo" aria-label="{e(p['demo_caption'])}"><div class="bar">{bar}</div><div class="tiles">{tiles}</div><figcaption>{e(p['demo_caption'])}</figcaption></figure>
+<figure class="demo"><img src="{a}shot-profile.png" width="1280" height="800" alt="{e(p['demo_alt'])}"><figcaption>{e(p['demo_caption'])}</figcaption></figure>
 </div>
 <section id="screenshots"><h2>{e(p['shots_title'])}</h2><div class="shots">{shots}</div><p class="note">{e(p['shots_note'])}</p></section>
 <section id="features"><h2>{e(p['features_title'])}</h2><div class="grid">{features}</div></section>
