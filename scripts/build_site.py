@@ -31,6 +31,9 @@ PAGES = {
         "demo_bar": ["参照", "按播放量 ↓", "筛选", "只看 ≥2×", "4/36 条", "下载所选"],
         "demo_rows": ["播放", "点赞", "评论", "收藏"],
         "demo_caption": "界面示意图，数字为虚构示例。实际显示在 TikTok 原页面的作品卡片上。",
+        "shots_title": "真实界面",
+        "shots": [("shot-panel.png", 360, 161, "作品页：直接显示五项数据，一键收藏和下载"), ("shot-library.png", 560, 505, "灵感库：在 TikTok 页面内搜索、分类和整理收藏")],
+        "shots_note": "以上为真实界面截图，作品缩略图已做模糊处理。",
         "features_title": "能做什么",
         "features": [
             ("作品数据", "每张作品卡片下方显示播放、点赞、评论、转发、收藏和点赞率。"),
@@ -86,6 +89,9 @@ PAGES = {
         "demo_bar": ["Canzhao", "By views ↓", "Filter", "≥2× only", "4/36", "Download selected"],
         "demo_rows": ["Views", "Likes", "Comments", "Saves"],
         "demo_caption": "Schematic with made-up numbers. The real controls appear on TikTok's own video cards.",
+        "shots_title": "Real screenshots",
+        "shots": [("shot-panel.png", 360, 161, "Video page: all five stats, with one-click save and download"), ("shot-library.png", 560, 505, "Library: search, categorise and organise your saved videos inside the TikTok page")],
+        "shots_note": "Real screenshots of the interface. The video thumbnail is blurred.",
         "features_title": "Features",
         "features": [
             ("Per-video stats", "Views, likes, comments, shares, saves and like rate under every video card."),
@@ -178,6 +184,10 @@ def render(code, p):
         + "</dl></div>"
         for mult, cls, *values in TILES
     )
+    shots = "".join(
+        f'<figure><img src="{a}{f}" width="{w}" height="{h}" alt="{e(c)}"><figcaption>{e(c)}</figcaption></figure>'
+        for f, w, h, c in p["shots"]
+    )
     features = "".join(f"<article><h3>{e(t)}</h3><p>{e(d)}</p></article>" for t, d in p["features"])
     install = "".join(f"<li>{step}</li>" for step in p["install"])
     how = "".join(f"<p>{e(t)}</p>" for t in p["how"])
@@ -218,6 +228,7 @@ def render(code, p):
 <p class="note">{e(p['note'])}</p>
 <figure class="demo" aria-label="{e(p['demo_caption'])}"><div class="bar">{bar}</div><div class="tiles">{tiles}</div><figcaption>{e(p['demo_caption'])}</figcaption></figure>
 </div>
+<section id="screenshots"><h2>{e(p['shots_title'])}</h2><div class="shots">{shots}</div><p class="note">{e(p['shots_note'])}</p></section>
 <section id="features"><h2>{e(p['features_title'])}</h2><div class="grid">{features}</div></section>
 <section id="install"><h2>{e(p['install_title'])}</h2><ol class="steps">{install}</ol></section>
 <section id="how" class="prose"><h2>{e(p['how_title'])}</h2>{how}</section>

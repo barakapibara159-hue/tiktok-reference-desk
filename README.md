@@ -12,6 +12,12 @@
 
 适合做 TikTok 内容的创作者、运营和跨境电商团队，用来研究对标账号、拆解爆款、整理素材。
 
+| 作品页：五项数据、收藏、下载 | 灵感库：页面内搜索和分类 |
+| --- | --- |
+| <img src="docs/images/screenshot-panel.png" width="360" alt="参照在 TikTok 作品页显示的数据面板"> | <img src="docs/images/screenshot-library.png" width="400" alt="参照的灵感库抽屉"> |
+
+真实界面截图，作品缩略图已做模糊处理。
+
 ## 能做什么
 
 | | 功能 | 说明 |
